@@ -82,7 +82,7 @@ public class DatabaseActivity extends AppCompatActivity {
                 clearInputs();
                 refreshGrid();
             } else {
-                Toast.makeText(this, "Add failed.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Add failed. Weight must be between 50 and 600.", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -139,10 +139,16 @@ public class DatabaseActivity extends AppCompatActivity {
                 Toast.makeText(this, "Delete failed.", Toast.LENGTH_SHORT).show();
             }
         });
+
+        // Optional: show average on initial load
+        refreshGrid();
     }
 
     private void refreshGrid() {
         adapter.swapCursor(db.getAllWeightEntries());
+
+        double avg = db.calculateAverageWeight();
+        Toast.makeText(this, "Average weight: " + String.format("%.1f", avg), Toast.LENGTH_SHORT).show();
     }
 
     private void clearInputs() {

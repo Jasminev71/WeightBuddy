@@ -17,7 +17,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String U_COL_USERNAME = "username";
     private static final String U_COL_PASSWORD = "password";
 
-    // Weight table
+    // weight table
     private static final String TABLE_WEIGHTS = "weights";
     private static final String W_COL_ID = "id";
     private static final String W_COL_DATE = "date";
@@ -29,7 +29,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        // Create USERS
+
         String createUsers =
                 "CREATE TABLE " + TABLE_USERS + " (" +
                         U_COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -38,7 +38,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                         ");";
         db.execSQL(createUsers);
 
-        // Create WEIGHTS
         String createWeights =
                 "CREATE TABLE " + TABLE_WEIGHTS + " (" +
                         W_COL_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
@@ -48,15 +47,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(createWeights);
     }
 
+    // Weight calculation
+    public double calculateAverageWeight() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT AVG(" + W_COL_WEIGHT + ") FROM " + TABLE_WEIGHTS, null);
+
+        double average = 0;
+
+        if (cursor.moveToFirst()) {
+            average = cursor.getDouble(0);
+        }
+
+        cursor.close();
+        return average;
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // For class projects, easiest is rebuild tables
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_WEIGHTS);
         onCreate(db);
     }
 
-    //User
+    // User methods
     public boolean addUser(String username, String password) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -113,6 +126,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public boolean addWeightEntry(String date, double weight) {
+
+        // Minimal validation enhancement
+        if (weight < 50 || weight > 600) {
+            return false;
+        }
+
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put(W_COL_DATE, date);
