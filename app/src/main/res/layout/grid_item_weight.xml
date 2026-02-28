@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="12dp"
+    android:orientation="vertical"
+    android:background="#E8F0FE">
+
+    <TextView
+        android:id="@+id/tvItemDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="2025-12-21"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:id="@+id/tvItemWeight"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="165.4"/>
+</LinearLayout>
